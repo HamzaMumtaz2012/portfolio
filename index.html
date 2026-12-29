@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamza — Front-End Web Developer | Modern Websites for Pakistani Businesses</title>
+<meta name="description" content="Hamza is a front-end web developer building fast, modern, mobile-friendly websites for businesses in Pakistan. HTML, CSS, JavaScript, Tailwind, React & Next.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a14; --bg2:#0b1020; --card:#10172c; --card2:#131c36;
+  --text:#eef1fb; --muted:#9aa7c7; --line:rgba(148,163,216,.16);
+  --cyan:#22d3ee; --violet:#8b5cf6; --pink:#ec4899;
+  --grad:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));
+  --radius:20px; --max:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;line-height:1.15}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.sec-title{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:700;margin-bottom:14px}
+.sec-sub{color:var(--muted);max-width:640px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.98rem;padding:14px 28px;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;border:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 32px rgba(139,92,246,.38)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(139,92,246,.5)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.07)}
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
+nav.scrolled{background:rgba(7,10,20,.86);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.35);padding:12px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{font-size:.95rem;font-weight:500;color:var(--muted);transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:width .3s;border-radius:2px}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:10px 22px;font-size:.9rem}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px;z-index:110}
+.burger span{display:block;width:26px;height:2px;background:var(--text);margin:6px 0;transition:.3s;border-radius:2px}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 90px;background:
+  radial-gradient(700px 420px at 85% -5%,rgba(139,92,246,.28),transparent 60%),
+  radial-gradient(640px 420px at -10% 30%,rgba(34,211,238,.18),transparent 60%),
+  radial-gradient(520px 360px at 60% 110%,rgba(236,72,153,.14),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:700;letter-spacing:-.02em;margin-bottom:22px}
+.hero p.lead{color:var(--muted);font-size:1.14rem;max-width:540px;margin-bottom:34px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hero-stats{display:flex;gap:38px;flex-wrap:wrap}
+.hero-stats .num{font-family:'Space Grotesk';font-size:1.55rem;font-weight:700}
+.hero-stats .lbl{font-size:.83rem;color:var(--muted)}
+.hero-visual{position:relative}
+.browser{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.55);transform:rotate(1.6deg);transition:transform .5s}
+.browser:hover{transform:rotate(0)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--card2);border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.browser-url{margin-left:10px;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.05);padding:4px 14px;border-radius:999px;flex:1;max-width:230px}
+.browser img{width:100%;height:340px;object-fit:cover;background:#1a2447}
+.float-chip{position:absolute;background:rgba(16,23,44,.92);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:14px;padding:12px 18px;font-size:.86rem;font-weight:600;box-shadow:0 18px 44px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;animation:floaty 5s ease-in-out infinite}
+.chip-1{top:-22px;left:-16px}
+.chip-2{bottom:-20px;right:-8px;animation-delay:2.2s}
+.chip-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1rem;flex:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* marquee skills strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:22px 0;overflow:hidden}
+.strip-track{display:flex;gap:56px;width:max-content;animation:scroll 26s linear infinite}
+.strip-track span{font-family:'Space Grotesk';font-weight:600;font-size:1.05rem;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.strip-track i{color:var(--cyan);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* about */
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center}
+.about-img{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.about-img img{width:100%;height:460px;object-fit:cover;background:#1a2447}
+.about-img::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(7,10,20,.72))}
+.about-badge{position:absolute;left:20px;bottom:20px;z-index:2;background:rgba(11,16,32,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+.about-badge b{font-family:'Space Grotesk';font-size:1.05rem;display:block}
+.about-badge small{color:var(--muted)}
+.about-txt p{color:var(--muted);margin-bottom:16px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.point{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .3s,border-color .3s}
+.point:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+.point .tick{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(34,211,238,.14);color:var(--cyan);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.point b{display:block;font-size:.95rem}
+.point small{color:var(--muted);font-size:.85rem;line-height:1.5}
+/* skills */
+#skills{background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.skill::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:0;transition:opacity .35s}
+.skill:hover{transform:translateY(-7px);border-color:rgba(139,92,246,.5);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.skill:hover::before{opacity:1}
+.skill-ico{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:1rem;margin-bottom:18px;color:#fff}
+.skill h3{font-size:1.15rem;margin-bottom:8px}
+.skill p{color:var(--muted);font-size:.93rem}
+.bar{height:6px;background:rgba(255,255,255,.07);border-radius:99px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.skill.visible .bar i{width:var(--w)}
+/* projects */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .4s,box-shadow .4s,border-color .4s;display:flex;flex-direction:column}
+.project:hover{transform:translateY(-9px);box-shadow:0 30px 60px rgba(0,0,0,.48);border-color:rgba(34,211,238,.45)}
+.project-shot{position:relative;overflow:hidden}
+.project-shot img{width:100%;height:210px;object-fit:cover;background:#1a2447;transition:transform .6s}
+.project:hover .project-shot img{transform:scale(1.07)}
+.demo-tag{position:absolute;top:14px;left:14px;background:rgba(7,10,20,.82);backdrop-filter:blur(6px);border:1px solid rgba(34,211,238,.45);color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.project-body{padding:26px;display:flex;flex-direction:column;flex:1}
+.project-body .cat{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:8px}
+.project-body h3{font-size:1.28rem;margin-bottom:10px}
+.project-body p{color:var(--muted);font-size:.93rem;flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.tags span{font-size:.76rem;font-weight:600;color:var(--muted);border:1px solid var(--line);padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.03)}
+.project-link{font-weight:600;font-size:.95rem;color:var(--cyan);display:inline-flex;align-items:center;gap:8px;transition:gap .25s}
+.project-link:hover{gap:13px}
+.projects-note{margin-top:30px;color:var(--muted);font-size:.93rem;background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.2);border-radius:14px;padding:16px 22px}
+/* services */
+#services{background:var(--bg2)}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px 32px;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s;position:relative}
+.plan:hover{transform:translateY(-8px);box-shadow:0 28px 56px rgba(0,0,0,.45)}
+.plan.featured{background:linear-gradient(165deg,#16204a,#10172c 60%);border-color:rgba(139,92,246,.6);box-shadow:0 24px 60px rgba(139,92,246,.25)}
+.pop{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 18px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:1.2rem;margin-bottom:6px}
+.plan .for{color:var(--muted);font-size:.9rem;margin-bottom:24px}
+.price{font-family:'Space Grotesk';font-size:2.35rem;font-weight:700}
+.price small{font-size:.92rem;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;margin:26px 0 32px;flex:1}
+.plan li{display:flex;gap:11px;padding:8px 0;color:#c6cee8;font-size:.95rem;border-bottom:1px dashed rgba(148,163,216,.12)}
+.plan li:last-child{border-bottom:none}
+.plan li::before{content:'✓';color:var(--cyan);font-weight:700;flex:none}
+.plan .btn{justify-content:center;width:100%}
+.frontend-note{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fn-card{border-radius:var(--radius);padding:30px;border:1px solid var(--line);background:var(--card)}
+.fn-card.yes{border-color:rgba(52,211,153,.4)}
+.fn-card h3{font-size:1.1rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.fn-card ul{list-style:none}
+.fn-card li{padding:6px 0;color:var(--muted);font-size:.95rem;display:flex;gap:10px}
+.fn-card.yes li::before{content:'✓';color:#34d399;font-weight:700}
+.fn-card.no li::before{content:'—';color:var(--pink);font-weight:700}
+.fn-card p{color:var(--muted);font-size:.92rem;margin-top:14px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45)}
+.step .n{font-family:'Space Grotesk';font-size:2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.step h3{font-size:1.05rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.9rem}
+/* contact */
+#contact{background:radial-gradient(640px 380px at 50% 0%,rgba(139,92,246,.2),transparent 65%),var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;margin-top:8px}
+.contact-info p{color:var(--muted);margin-bottom:30px;max-width:440px}
+.c-line{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.c-line .ico{width:48px;height:48px;flex:none;border-radius:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);display:grid;place-items:center;font-size:1.15rem}
+.c-line small{display:block;color:var(--muted);font-size:.82rem}
+.c-line b{font-size:.99rem;word-break:break-all}
+.c-line a:hover{color:var(--cyan)}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px}
+form h3{font-size:1.3rem;margin-bottom:6px}
+form .sub{color:var(--muted);font-size:.93rem;margin-bottom:26px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.87rem;font-weight:600;margin-bottom:8px;color:#c6cee8}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font-family:inherit;font-size:.97rem;transition:border-color .25s,background .25s;outline:none}
+.field select option{background:var(--card2)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);background:rgba(34,211,238,.05)}
+.field textarea{resize:vertical;min-height:118px}
+form .btn{width:100%;justify-content:center}
+.form-ok{display:none;margin-top:18px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45);color:#6ee7b7;border-radius:12px;padding:15px 18px;font-size:.93rem}
+footer{border-top:1px solid var(--line);padding:44px 0;background:var(--bg)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.foot p{color:var(--muted);font-size:.9rem}
+.foot-links{display:flex;gap:26px}
+.foot-links a{color:var(--muted);font-size:.92rem;font-weight:500;transition:color .25s}
+.foot-links a:hover{color:var(--cyan)}
+/* whatsapp float */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:99;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.45);transition:transform .3s;animation:pulse 2.6s infinite}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 14px 34px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 14px 34px rgba(37,211,102,.45),0 0 0 17px rgba(37,211,102,0)}100%{box-shadow:0 14px 34px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,0)}}
+/* responsive */
+@media(max-width:980px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .skills-grid,.projects-grid,.pricing{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .hero{padding-top:130px}
+  .hero-visual{max-width:520px}
+}
+@media(max-width:680px){
+  section{padding:70px 0}
+  .nav-links{position:fixed;inset:0;background:rgba(7,10,20,.97);flex-direction:column;align-items:center;justify-content:center;gap:32px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:1.3rem;color:var(--text)}
+  .burger{display:block}
+  .nav-cta{display:none}
+  .skills-grid,.projects-grid,.pricing,.steps,.frontend-note,.about-points{grid-template-columns:1fr}
+  .browser img{height:240px}
+  .chip-1{left:2px}.chip-2{right:2px}
+  form{padding:28px 22px}
+  .hero-stats{gap:26px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">Hamza<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services &amp; Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary nav-cta">Start a Project</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal visible">● Available for new projects</span>
+      <h1>I build websites that make your business look <span class="grad-text">premium online.</span></h1>
+      <p class="lead">I'm Hamza, a front-end web developer from Pakistan. I design and build fast, modern, mobile-friendly websites for restaurants, salons, clinics, real estate agencies and local businesses — so your customers find you, trust you, and contact you.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="#services" class="btn btn-ghost">See Pricing</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num"><span data-count="6">0</span>+</div><div class="lbl">Technologies</div></div>
+        <div><div class="num"><span data-count="100">0</span>%</div><div class="lbl">Mobile-friendly</div></div>
+        <div><div class="num"><span data-count="3">0</span>–<span data-count="7">0</span> days</div><div class="lbl">Typical delivery</div></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal visible">
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dot" style="background:#f87171"></span>
+          <span class="dot" style="background:#fbbf24"></span>
+          <span class="dot" style="background:#34d399"></span>
+          <span class="browser-url">yourbusiness.pk</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=1200&q=80" alt="Modern website design on a laptop">
+      </div>
+      <div class="float-chip chip-1"><span class="chip-ico" style="background:rgba(34,211,238,.16)">⚡</span> Fast loading</div>
+      <div class="float-chip chip-2"><span class="chip-ico" style="background:rgba(52,211,153,.16)">💬</span> WhatsApp orders built in</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track" id="stripTrack">
+    <span>HTML5 <i>✦</i> CSS3 <i>✦</i> JavaScript <i>✦</i> Tailwind CSS <i>✦</i> React <i>✦</i> Next.js <i>✦</i> Responsive Design <i>✦</i> UI Design <i>✦</i></span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80" alt="Hamza writing code on a laptop">
+      <div class="about-badge"><b>Hamza</b><small>Front-End Web Developer · Pakistan</small></div>
+    </div>
+    <div class="about-txt">
+      <span class="eyebrow reveal">About me</span>
+      <h2 class="sec-title reveal">A developer who cares how your business <span class="grad-text">looks and feels</span> online</h2>
+      <p class="reveal">Most small businesses in Pakistan either have no website, or one that looks old and breaks on mobile. Your customers check you online before they call — and a clean, modern website is often the difference between "let's try them" and scrolling past.</p>
+      <p class="reveal">I specialise in the front-end: everything your visitor sees and touches. Clean design, smooth animations, your menu or services presented beautifully, and a WhatsApp button so customers can reach you in one tap.</p>
+      <div class="about-points">
+        <div class="point reveal"><span class="tick">✓</span><div><b>Mobile-first</b><small>Looks perfect on every phone, tablet and laptop.</small></div></div>
+        <div class="point reveal reveal-d1"><span class="tick">✓</span><div><b>Fast &amp; lightweight</b><small>Loads in seconds, even on slow internet.</small></div></div>
+        <div class="point reveal reveal-d1"><span class="tick">✓</span><div><b>WhatsApp ready</b><small>One-tap chat button so orders come straight to you.</small></div></div>
+        <div class="point reveal reveal-d2"><span class="tick">✓</span><div><b>Honest pricing</b><small>Clear packages, no hidden charges, 50% advance only.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="eyebrow reveal">My skills</span>
+    <h2 class="sec-title reveal">Tools I use to build <span class="grad-text">your website</span></h2>
+    <p class="sec-sub reveal">Modern, industry-standard technologies — the same stack used by startups and agencies worldwide.</p>
+    <div class="skills-grid">
+      <div class="skill reveal"><div class="skill-ico" style="background:linear-gradient(135deg,#f97316,#ea580c)">H5</div><h3>HTML5</h3><p>Clean, semantic structure that search engines understand — so customers can find your business on Google.</p><div class="bar" style="--w:95%"><i></i></div></div>
+      <div class="skill reveal reveal-d1"><div class="skill-ico" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">CSS</div><h3>CSS3</h3><p>Beautiful layouts, animations and responsive design that adapts perfectly to every screen size.</p><div class="bar" style="--w:92%"><i></i></div></div>
+      <div class="skill reveal reveal-d2"><div class="skill-ico" style="background:linear-gradient(135deg,#eab308,#ca8a04)">JS</div><h3>JavaScript</h3><p>Interactive menus, galleries, sliders and smooth scroll effects that make your site feel alive.</p><div class="bar" style="--w:88%"><i></i></div></div>
+      <div class="skill reveal"><div class="skill-ico" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">TW</div><h3>Tailwind CSS</h3><p>Rapid, consistent styling for a polished, professional look across every page of your site.</p><div class="bar" style="--w:90%"><i></i></div></div>
+      <div class="skill reveal reveal-d1"><div class="skill-ico" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">Re</div><h3>React</h3><p>Component-based interfaces for richer, app-like experiences when your project needs more.</p><div class="bar" style="--w:85%"><i></i></div></div>
+      <div class="skill reveal reveal-d2"><div class="skill-ico" style="background:linear-gradient(135deg,#334155,#0f172a)">Nx</div><h3>Next.js</h3><p>Fast, SEO-friendly websites with excellent performance scores out of the box.</p><div class="bar" style="--w:82%"><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <span class="eyebrow reveal">Showcase</span>
+    <h2 class="sec-title reveal">Demo projects — see the <span class="grad-text">quality level</span></h2>
+    <p class="sec-sub reveal">Three complete concept websites I designed and built to show exactly what your business website can look like. Click any project to explore the live demo.</p>
+    <div class="projects-grid">
+      <article class="project reveal">
+        <div class="project-shot">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Zaiqa Restaurant demo website">
+          <span class="demo-tag">Demo project</span>
+        </div>
+        <div class="project-body">
+          <div class="cat">Restaurant Website</div>
+          <h3>Zaiqa Restaurant</h3>
+          <p>An elegant restaurant site with a full menu and PKR prices, chef's specials, gallery, customer reviews and one-tap WhatsApp reservations.</p>
+          <div class="tags"><span>Menu &amp; Prices</span><span>Gallery</span><span>WhatsApp Booking</span></div>
+          <a class="project-link" href="../project-1-zaiqa-restaurant/index.html">View live demo →</a>
+        </div>
+      </article>
+      <article class="project reveal reveal-d1">
+        <div class="project-shot">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80" alt="Glow Studio Salon demo website">
+          <span class="demo-tag">Demo project</span>
+        </div>
+        <div class="project-body">
+          <div class="cat">Salon &amp; Spa Website</div>
+          <h3>Glow Studio Salon &amp; Spa</h3>
+          <p>A soft, premium salon site with services and price list, bridal packages, stylist profiles, testimonials and WhatsApp appointment booking.</p>
+          <div class="tags"><span>Services &amp; Pricing</span><span>Bridal Packages</span><span>Appointments</span></div>
+          <a class="project-link" href="../project-2-glow-studio-salon/index.html">View live demo →</a>
+        </div>
+      </article>
+      <article class="project reveal reveal-d2">
+        <div class="project-shot">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80" alt="Skyline Properties demo website">
+          <span class="demo-tag">Demo project</span>
+        </div>
+        <div class="project-body">
+          <div class="cat">Real Estate Website</div>
+          <h3>Skyline Properties</h3>
+          <p>A modern property site with featured listings, prices in PKR, area guides for Islamabad sectors, agent profiles and enquiry forms.</p>
+          <div class="tags"><span>Property Listings</span><span>Area Guides</span><span>Lead Enquiries</span></div>
+          <a class="project-link" href="../project-3-skyline-properties/index.html">View live demo →</a>
+        </div>
+      </article>
+    </div>
+    <p class="projects-note reveal">💡 <b>Honest note:</b> these three are demo/concept projects I built to showcase my work — not real client websites. Your website will be designed around your business, your colours and your customers.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow reveal">Services &amp; pricing</span>
+    <h2 class="sec-title reveal">Simple, honest <span class="grad-text">packages</span></h2>
+    <p class="sec-sub reveal">No hidden charges. 50% advance to start, 50% when your website is ready. Two rounds of revisions included in every package.</p>
+    <div class="pricing">
+      <div class="plan reveal">
+        <h3>Landing Page</h3>
+        <p class="for">One powerful page to introduce your business online.</p>
+        <div class="price">PKR 15,000</div>
+        <ul>
+          <li>1-page modern website</li>
+          <li>Mobile-friendly design</li>
+          <li>WhatsApp chat button</li>
+          <li>Contact section + Google Maps</li>
+          <li>Delivery in 3 days</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Choose Landing Page</a>
+      </div>
+      <div class="plan featured reveal reveal-d1">
+        <span class="pop">Most Popular</span>
+        <h3>Business Website</h3>
+        <p class="for">Complete website for restaurants, salons, clinics &amp; shops.</p>
+        <div class="price">PKR 30,000</div>
+        <ul>
+          <li>4–6 pages (Home, About, Services/Menu, Gallery, Contact)</li>
+          <li>Menu / services with prices</li>
+          <li>Photo gallery + customer reviews</li>
+          <li>WhatsApp orders &amp; bookings</li>
+          <li>Google-friendly structure (SEO basics)</li>
+          <li>Delivery in 5 days</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Choose Business Website</a>
+      </div>
+      <div class="plan reveal reveal-d2">
+        <h3>Premium Website</h3>
+        <p class="for">For businesses that want to stand out from competitors.</p>
+        <div class="price">PKR 50,000</div>
+        <ul>
+          <li>Everything in Business Website</li>
+          <li>More pages + premium animations</li>
+          <li>Advanced galleries &amp; sections</li>
+          <li>Priority support for 30 days</li>
+          <li>Delivery in 7 days</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Choose Premium</a>
+      </div>
+    </div>
+
+    <div class="frontend-note">
+      <div class="fn-card yes reveal">
+        <h3>✅ What I build — the front-end</h3>
+        <ul>
+          <li>Everything your visitor sees: design, pages, photos</li>
+          <li>Menu, services &amp; price lists</li>
+          <li>WhatsApp order / booking button</li>
+          <li>Contact form design, maps, opening hours</li>
+          <li>Fast, mobile-friendly, modern look</li>
+        </ul>
+        <p>For most local businesses, this is exactly what brings customers — people see your business, trust it, and message you on WhatsApp.</p>
+      </div>
+      <div class="fn-card no reveal reveal-d1">
+        <h3>ℹ️ Not included — the back-end</h3>
+        <ul>
+          <li>Online card payments</li>
+          <li>Customer login accounts</li>
+          <li>Order management dashboard / database</li>
+          <li>Full e-commerce store system</li>
+        </ul>
+        <p>These need a back-end developer and a bigger budget. If you need them later, your front-end website is the perfect first step — and I will tell you honestly before we start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <span class="eyebrow reveal">How it works</span>
+    <h2 class="sec-title reveal">From first message to <span class="grad-text">live website</span></h2>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>We talk</h3><p>You tell me about your business — what you sell, your colours, photos and prices. WhatsApp or email, whatever is easy.</p></div>
+      <div class="step reveal reveal-d1"><div class="n">02</div><h3>50% advance</h3><p>Bank transfer, JazzCash or Easypaisa. Domain cost (if you want your own .pk/.com) is added upfront — hosting for front-end sites can be free.</p></div>
+      <div class="step reveal reveal-d2"><div class="n">03</div><h3>You preview</h3><p>I build your website and share a preview link. You check everything and request changes — 2 revision rounds included.</p></div>
+      <div class="step reveal reveal-d3"><div class="n">04</div><h3>Go live</h3><p>Remaining 50% on delivery, then your website goes live on your domain and I hand over all files and logins.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal">Contact</span>
+    <h2 class="sec-title reveal">Let's build your <span class="grad-text">website</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Tell me about your business and I'll reply with honest advice and a clear quote — no pressure, no obligation. Not sure which package fits? Ask me, I'll guide you.</p>
+        <div class="c-line"><span class="ico">✉️</span><div><small>Email me</small><b><a href="mailto:hamzamumtaz6982@gmail.com">hamzamumtaz6982@gmail.com</a></b></div></div>
+        <div class="c-line"><span class="ico">💻</span><div><small>GitHub</small><b><a href="https://github.com/HamzaMumtaz2012" target="_blank" rel="noopener">github.com/HamzaMumtaz2012</a></b></div></div>
+        <div class="c-line"><span class="ico">▶️</span><div><small>YouTube — Framework Freak</small><b><a href="https://www.youtube.com/@FrameworkFreak" target="_blank" rel="noopener">youtube.com/@FrameworkFreak</a></b></div></div>
+        <div class="c-line"><span class="ico">📍</span><div><small>Location</small><b>Pakistan — working with clients nationwide</b></div></div>
+      </div>
+      <form id="contactForm" class="reveal reveal-d1" novalidate>
+        <h3>Start your project</h3>
+        <p class="sub">Fill this in and I'll get back to you within 24 hours.</p>
+        <div class="field"><label for="name">Your name *</label><input id="name" type="text" placeholder="e.g. Ahmed Raza" required></div>
+        <div class="field"><label for="business">Business name &amp; type</label><input id="business" type="text" placeholder="e.g. Al-Noor Restaurant, Lahore"></div>
+        <div class="field"><label for="pkg">Which package interests you?</label>
+          <select id="pkg">
+            <option>Business Website — PKR 30,000</option>
+            <option>Landing Page — PKR 15,000</option>
+            <option>Premium Website — PKR 50,000</option>
+            <option>Not sure yet — need advice</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">Tell me about your project *</label><textarea id="msg" placeholder="What does your business do? Do you have photos, a menu or price list ready?" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send Message →</button>
+        <div class="form-ok" id="formOk">✅ Shukriya! Your message is ready — for the fastest reply, also send me a WhatsApp message or email at hamzamumtaz6982@gmail.com and I'll respond within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo">Hamza<span>.</span></a>
+    <p>© <span id="year"></span> Hamza — Front-End Web Developer, Pakistan. Demo projects shown are concept work.</p>
+    <div class="foot-links">
+      <a href="#projects">Projects</a>
+      <a href="#services">Pricing</a>
+      <a href="https://github.com/HamzaMumtaz2012" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@FrameworkFreak" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp placeholder number 0300-0000000 — replace 923000000000 with the real number before going live -->
+<a class="wa-float" href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Hamza%2C%20mujhe%20apne%20business%20ke%20liye%20website%20banwani%20hai" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.4.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3C7.8 11.4 11.5 7.7 16 7.7s8.2 3.7 8.2 8.2-3.7 8.9-8.2 8.9zm4.5-6.6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+// sticky nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+// mobile menu
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');navLinks.classList.remove('open')}));
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.skill').forEach(el=>io.observe(el));
+// animated counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const end=+e.target.dataset.count,t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/1200,1);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// duplicate marquee for seamless loop
+const track=document.getElementById('stripTrack');track.innerHTML+=track.innerHTML;
+// contact form (front-end only)
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('name'),msg=document.getElementById('msg');
+  if(!name.value.trim()||!msg.value.trim()){alert('Please add your name and a short message about your project.');return}
+  document.getElementById('formOk').style.display='block';
+  e.target.querySelector('button').textContent='Message Ready ✓';
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
